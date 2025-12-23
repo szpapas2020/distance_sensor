@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- 
+    双距离传感器节点启动文件
+    同时启动两个距离传感器节点，分别使用不同的串口设备
+  -->
+  
+  <!-- 第一个距离传感器节点 - 使用 /dev/ttyUSB0 -->
+  <node name="distance_sensor_usb0" pkg="distance_sensor" type="distance_sensor_node.py" output="screen">
+    <!-- 串口设备路径 -->
+    <param name="port" value="/dev/ttyUSB0" />
+    
+    <!-- 波特率 -->
+    <param name="baudrate" value="9600" />
+    
+    <!-- 测量命令（十六进制字符串） -->
+    <param name="command" value="AA 00 00 21 00 01 00 00 22" />
+    
+    <!-- 超时时间（秒），超过此时间未收到数据包会重新发送命令 -->
+    <param name="timeout" value="5.0" />
+    
+    <!-- 发布频率（Hz） -->
+    <param name="publish_rate" value="10.0" />
+    
+    <!-- 发布话题名称 -->
+    <param name="distance_topic" value="/distance_sensor0/distance" />
+  </node>
+  
+  <!-- 第二个距离传感器节点 - 使用 /dev/ttyACM0 -->
+  <node name="distance_sensor_acm0" pkg="distance_sensor" type="distance_sensor_node.py" output="screen">
+    <!-- 串口设备路径 -->
+    <param name="port" value="/dev/ttyUSB1" />
+    
+    <!-- 波特率 -->
+    <param name="baudrate" value="9600" />
+    
+    <!-- 测量命令（十六进制字符串） -->
+    <param name="command" value="AA 00 00 21 00 01 00 00 22" />
+    
+    <!-- 超时时间（秒），超过此时间未收到数据包会重新发送命令 -->
+    <param name="timeout" value="5.0" />
+    
+    <!-- 发布频率（Hz） -->
+    <param name="publish_rate" value="10.0" />
+    
+    <!-- 发布话题名称 -->
+    <param name="distance_topic" value="/distance_sensor1/distance" />
+  </node>
+  
+</launch>
+
